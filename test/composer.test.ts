@@ -74,3 +74,51 @@ test('the roll ships with the page, as its own module', () =>
     const script = await (await app.root.router.request('/composer/app.js')).text()
     assert.match(script, /from '\.\/roll\.js'/, 'the page imports the roll')
   }))
+
+/** A one-track MIDI file with the given notes struck together. */
+function midi(notes: number[], division = 96): Uint8Array<ArrayBuffer> {
+  const track: number[] = []
+  const event = (delta: number, ...bytes: number[]) => track.push(delta, ...bytes)
+  notes.forEach((note) => event(0, 0x90, note, 100))
+  notes.forEach((note, i) => event(i === 0 ? division : 0, 0x80, note, 0))
+  event(0, 0xff, 0x2f, 0x00)
+  const header = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, (division >> 8) & 0xff, division & 0xff]
+  const length = track.length
+  const chunk = [0x4d, 0x54, 0x72, 0x6b, (length >> 24) & 0xff, (length >> 16) & 0xff, (length >> 8) & 0xff, length & 0xff]
+  return new Uint8Array([...header, ...chunk, ...track])
+}
+
+test('any MIDI file can be read in numbers', () =>
+  withApp(async (app) => {
+    const response = await app.root.router.request('/composer/midi', {
+      method: 'POST',
+      headers: { 'content-type': 'application/octet-stream' },
+      body: new Blob([midi([60, 64, 67, 71])]),
+    })
+    assert.equal(response.status, 200)
+    const body = (await response.json()) as {
+      notes: { midi: number; time: number; duration: number }[]
+      numbers: number[]
+      duration: number
+      tracks: number
+    }
+    assert.equal(body.notes.length, 4)
+    assert.deepEqual(body.numbers, [1, 5, 8, 12], 'C E G B as numbers')
+    assert.equal(body.tracks, 1)
+    assert.ok(body.duration > 0)
+  }))
+
+test('a file that is not MIDI is refused, not crashed on', () =>
+  withApp(async (app) => {
+    const response = await app.root.router.request('/composer/midi', {
+      method: 'POST',
+      headers: { 'content-type': 'application/octet-stream' },
+      body: new Blob([new Uint8Array([1, 2, 3, 4])]),
+    })
+    assert.equal(response.status, 400)
+    const body = (await response.json()) as { error: string }
+    assert.match(body.error, /not a MIDI file/)
+
+    const empty = await app.root.router.request('/composer/midi', { method: 'POST', body: new Uint8Array() })
+    assert.equal(empty.status, 400)
+  }))

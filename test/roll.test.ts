@@ -2,6 +2,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   SLOTS,
+  rateItems,
+  shiftItems,
+  transposeNumber,
+  transposeNumbers,
   WINDOW_SECONDS,
   barsFor,
   endsAt,
@@ -85,4 +89,21 @@ test('a chord, a scale and a file all become roll items', () => {
   ])
   assert.deepEqual(file.map((i) => i.start).sort((a, b) => a - b), [0, 1], 'shifted so the file starts at 0')
   assert.equal(endsAt(file), 2)
+})
+
+
+test('transposition is addition on the numbers, and it wraps', () => {
+  assert.equal(transposeNumber(1, 3), 4, 'C up three is D#')
+  assert.equal(transposeNumber(12, 1), 1, 'B up one is C')
+  assert.equal(transposeNumber(2, -1), 1, 'C# down one is C')
+  assert.equal(transposeNumber(1, -1), 12, 'C down one is B')
+  assert.deepEqual(transposeNumbers([1, 5, 8, 12], 2), [3, 7, 10, 2])
+  assert.deepEqual(transposeNumbers([1, 5, 8, 12], 12), [1, 5, 8, 12], 'an octave changes nothing')
+})
+
+test('the roll shifts and speeds up without touching the music', () => {
+  const items = [{ lane: 0, start: 1, duration: 2 }]
+  assert.deepEqual(shiftItems(items, 2), [{ lane: 2, start: 1, duration: 2 }])
+  assert.deepEqual(rateItems(items, 2), [{ lane: 0, start: 0.5, duration: 1 }])
+  assert.deepEqual(rateItems(items, 0), items, 'a zero rate is refused, not a division by zero')
 })
