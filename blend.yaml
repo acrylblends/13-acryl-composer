@@ -56,6 +56,9 @@ spec:
     # The screen: the circle of fifths, the key's chords and modes, the pack, and the progression, in numbers.
     - id: composer
       name: composer
+    # The composer's tools for the agent: ask for a key's chords, the scales of a set of numbers, and a shape in the pack.
+    - id: composer-tools
+      name: composer-tools
     - id: state
       name: acryl-state
     - id: sandbox
