@@ -49,6 +49,10 @@ spec:
     # and the JSON API a page or the agent asks. It is a service (`ctx.harmony`), not a screen.
     - id: harmony
       name: harmony
+    # The Unison MIDI chord pack, indexed in numbers: 2,176 files read once into a JSON index in the app's home,
+    # searchable by key, degree, chord numbers and shape, and served back as .mid for playback.
+    - id: pack
+      name: pack
     - id: state
       name: acryl-state
     - id: sandbox
