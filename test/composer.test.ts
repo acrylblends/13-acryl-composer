@@ -59,3 +59,18 @@ test('the page asks the harmony and pack APIs, in numbers', () =>
     assert.match(script, /\/pack\/search\?/)
     assert.match(script, /\/pack\/notes\?id=/)
   }))
+
+test('the roll ships with the page, as its own module', () =>
+  withApp(async (app) => {
+    const html = await (await app.root.router.request('/composer')).text()
+    assert.match(html, /id="roll"/, 'the canvas is on the page')
+    assert.match(html, /id="keys12"/, 'the twelve number keys are on the page')
+
+    const roll = await app.root.router.request('/composer/roll.js')
+    assert.equal(roll.status, 200)
+    assert.match(roll.headers.get('content-type') ?? '', /javascript/)
+    assert.match(await roll.text(), /export function barsFor/)
+
+    const script = await (await app.root.router.request('/composer/app.js')).text()
+    assert.match(script, /from '\.\/roll\.js'/, 'the page imports the roll')
+  }))
