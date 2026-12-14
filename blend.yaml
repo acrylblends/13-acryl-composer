@@ -53,6 +53,9 @@ spec:
     # searchable by key, degree, chord numbers and shape, and served back as .mid for playback.
     - id: pack
       name: pack
+    # The screen: the circle of fifths, the key's chords and modes, the pack, and the progression, in numbers.
+    - id: composer
+      name: composer
     - id: state
       name: acryl-state
     - id: sandbox
