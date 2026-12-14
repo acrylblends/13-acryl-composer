@@ -1,52 +1,56 @@
-# acryl-composer-init
+# ACRYL Composer
 
-A Cordis app on Node, scaffolded by `acrylblends init`. TypeScript, run by Node with no build step. Every part is a
-Cordis plugin.
+A composer's harmony workstation, in numbers. Pick a key on the circle of fifths, see its chords and modes, find the
+scales that fit a chord (and the chords that fit a scale), and audition the Unison MIDI chord pack by shape.
+
+It is an ACRYL Blend: a Cordis app whose every part is a plugin, with the ACRYL agent built in.
+
+## The number system
+
+Everything is a pitch class from **1 to 12**: `1 = C`, `2 = C#`, … `12 = B`. Sharps only — no flats, no enharmonic
+aliases, no direction. An interval is a subtraction; a chord is a set relative to its root; a mode is a rotation of a
+parent scale. `1 3 5 6 8 10 12 13` is a major scale written out from C.
+
+## What it does
+
+- **Circle of fifths**: 12 segments, major outer ring and relative minor inner ring; click to pick a key.
+- **The key**: its scale (shape, positions, step pattern, parent key), its diatonic triads and sevenths with Roman
+  numerals, and common progressions played in the key's own numbers.
+- **Modes**: the seven modes on the current root, each with the parent key it belongs to.
+- **Scales for a chord**: type `1,5,8,12` or `Bb7` and get every scale that contains it, the chord's own root first.
+- **The pack**: the Unison MIDI pack indexed by content — 2,176 files, ~180 distinct shapes — searchable by key,
+  degree, name or exact numbers, played through a small Web Audio synth, and added to a progression.
+- **Progression**: kept in the browser, played, and exported as a type-0 MIDI file.
+
+## The agent
+
+The ACRYL chat can drive it: `composer_key`, `composer_scales_for`, `composer_chord`, `pack_status`, `pack_find`.
+Ask it "the chords of key 4" or "which scales contain 11 3 6 9", or have it add a plugin of its own.
+
+## The chord pack
+
+The pack is not bundled (it is licensed content). Point the app at the folder once:
+
+- the `ACRYL_COMPOSER_PACK` environment variable, or
+- `POST /pack/root` with `{ "root": "/path/to/unison_midi_chordpack" }`, which is remembered in the app's home, or
+- the **Settings** page in the app.
+
+Without it the rest of the app still works; the pack panel says so.
+
+## Run it
 
 ```sh
 npm install
-npm run dev        # prints its URL; data lives in ~/.acryl/apps/<id>/data/; it restarts when a file changes (a new port if ACRYLBLENDS_PORT=0)
-npm test
-npm run check      # type-check
-
-curl -X POST <url>/ask -H 'content-type: application/json' -d '{"question":"add 2 3"}'
-# {"status":"completed","output":"The answer is 5.","steps":2}
+npm run dev     # the ACRYL frame at its printed URL, the app under /app, the agent on the right
+npm start       # the app alone, at /
+npm test        # 46 tests
+npm run check   # type-check
+npm run lock    # rewrite blend.lock.json (the app's lock)
 ```
 
-- `src/main.ts` chooses where the app lives (the `@acryldev/instance` package) and starts it.
-- `blend.yaml` is the app as data: which plugins it mounts, in what order, with what config and parameters. Switch
-  one off with `disabled: true`. `npm run lock` writes `blend.lock.json`: the manifest's digest and a digest of
-  every plugin folder, so a diff of the lock shows what changed.
-- `src/app.ts` holds the registry of plugins the code provides, and mounts the manifest's rows.
-- `plugins/agent` is the offline agent: a scripted model, a tool registry, memory, and one child fiber per run.
-- `plugins/extensions` installs, updates and removes plugins while the app runs; a failed update keeps the previous
-  version running. `plugins/builder` gives the agent tools to do that itself, writing into `plugins/`.
+Data lives in `~/.acryl/apps/<id>/data/`. Node 22.19 or newer, no build step (TypeScript is run directly).
 
-Give it a real model and it builds any Cordis plugin you describe (any OpenAI-compatible API; nothing is installed):
+## Licence
 
-```sh
-ACRYLBLENDS_MODEL_URL=https://api.deepseek.com/v1 ACRYLBLENDS_MODEL=deepseek-chat ACRYLBLENDS_MODEL_KEY=sk-... npm run dev
-ACRYLBLENDS_MODEL_URL=http://127.0.0.1:11434/v1 ACRYLBLENDS_MODEL=qwen2.5-coder npm run dev     # Ollama, no key
-curl -X POST <url>/ask -H 'content-type: application/json' -d '{"question":"add a GET /time route that returns the current time"}'
-```
-
-Without a model it runs offline with a scripted model that knows these commands:
-
-```sh
-curl -X POST <url>/ask -H 'content-type: application/json' -d '{"question":"create route hello /hello Hello"}'
-curl <url>/hello              # {"text":"Hello"}
-curl <url>/extensions         # what is installed, and its state
-curl <url>/tasks              # every run as a durable task, with the tool calls it owns
-```
-
-Other commands: `update route <name> <path> <text>`, `break plugin <name>` (shows the rollback), `remove plugin <name>`,
-`list plugins`. What the agent writes lands in `plugins/`, is part of your app, and starts again at the next start.
-- `src/routes.ts` is your own plugin: it builds an `App` (`import { App } from './plugins/router/src/index.ts'`) and mounts it with `ctx.router.route(prefix, app)`. Routes added to the app after it is mounted are not served. A page mounted at `/x` answers `/x`, not `/x/` (trailing slashes are strict). The router API is documented at https://acrylblends.github.io/docs/framework/the-acryl-framework and in `docs/framework` of the acrylblends repository.
-- `plugins/` holds the plugins copied from the ACRYLBLENDS library. They are yours now; edit them freely.
-  Add more with `acrylblends add <plugin>`.
-
-`npm run save -- "message"` commits the app with git (and pushes when it has a remote). It refuses a file that looks like
-it holds a secret, and refuses to push a private app (anything but `visibility: public` in `blend.yaml`) to a public
-remote.
-
-Set `ACRYLBLENDS_HOME` to keep data elsewhere, and `ACRYLBLENDS_PORT` to choose the first port tried.
+MIT. `tonal` (MIT) reads chord symbols; `@tonejs/midi` (MIT) reads and writes MIDI. The app's MIDI playback and its
+MIDI export are its own code.
