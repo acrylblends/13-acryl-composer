@@ -5,6 +5,20 @@ scales that fit a chord (and the chords that fit a scale), and audition the Unis
 
 It is an ACRYL Blend: a Cordis app whose every part is a plugin, with the ACRYL agent built in.
 
+![The wheel, the key and the pack on one screen](docs/screenshot.png)
+
+| The key in numbers | The modes and their parents | The pack, searched by shape |
+|---|---|---|
+| ![key](docs/key.png) | ![modes](docs/modes.png) | ![pack](docs/pack.png) |
+
+| Scales for a chord | A progression, played and exported |
+|---|---|
+| ![scales](docs/scales.png) | ![progression](docs/progression.png) |
+
+![A pass through a key: pick it on the wheel, add its chords, search the pack by shape, play the progression](docs/demo.gif)
+
+The same clip as a video: [demo.mp4](docs/demo.mp4).
+
 ## The number system
 
 Everything is a pitch class from **1 to 12**: `1 = C`, `2 = C#`, … `12 = B`. Sharps only — no flats, no enharmonic

@@ -111,7 +111,7 @@ function renderWheel() {
     const ly = cy + ((outer + majorInner) / 2) * Math.sin(mid)
     const mx = cx + ((minorOuter + minorInner) / 2) * Math.cos(mid)
     const my = cy + ((minorOuter + minorInner) / 2) * Math.sin(mid)
-    parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" class="lbl major">${nameOf(majorNumber)}<tspan class="num">${majorNumber}</tspan></text>`)
+    parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" class="lbl major">${nameOf(majorNumber)}<tspan class="num" dx="2">${majorNumber}</tspan></text>`)
     parts.push(`<text x="${mx.toFixed(1)}" y="${(my + 4).toFixed(1)}" class="lbl minor">${majorNumber === minorNumber ? '' : nameOf(minorNumber)}m</text>`)
   }
   parts.push(`<text x="${cx}" y="${cy + 4}" class="hub">${nameOf(state.root)} ${state.root}</text>`)
@@ -206,12 +206,17 @@ async function loadPack(extra = '') {
     (found.entries ?? [])
       .slice(0, 40)
       .map(
-        (entry) => `<div class="hit">
+        (entry) => {
+          const degree = entry.degree === null ? '' : `${entry.degree} · `
+          const key = `key ${entry.key}${entry.mode === 'minor' ? 'm' : ''}`
+          const named = entry.name !== null && entry.name !== entry.symbol ? ` = ${entry.name}` : ''
+          return `<div class="hit">
           <button type="button" class="play" data-file="${encodeURIComponent(entry.id)}">▶</button>
-          <span class="grow"><strong>${entry.degree ?? '—'} ${entry.symbol}</strong> <span class="muted">${entry.name ? `= ${entry.name}` : ''}</span></span>
+          <span class="grow"><strong>${entry.symbol}</strong>${named} <span class="muted">${degree}${key}</span></span>
           <span class="mono">${entry.numbers.join(' ')}</span>
           <button type="button" class="add" data-add="${entry.numbers.join(',')}" data-label="${entry.symbol}">+</button>
-        </div>`,
+        </div>`
+        },
       )
       .join('')
 }
