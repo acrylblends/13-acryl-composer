@@ -7,8 +7,8 @@
   "origin": {
     "id": "acrylblends.acryl-composer",
     "kind": "Blueprint",
-    "version": "0.7.1",
-    "digest": "3cca9f22c1d1da8b57b93caf5db73f1a135abd509c45e6fb618bee12ec792ded"
+    "version": "0.7.2",
+    "digest": "e0bbc2041d01670a94422815fe46e232d1b4a59d7cfb2d43a05899710bc5e40b"
   },
   "parameters": {
     "approval": false,
