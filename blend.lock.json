@@ -5,10 +5,10 @@
     "version": "0.6.4"
   },
   "origin": {
-    "id": "acrylblends.acryl-composer",
+    "id": "acrylblends.composer",
     "kind": "Blueprint",
-    "version": "0.7.2",
-    "digest": "e0bbc2041d01670a94422815fe46e232d1b4a59d7cfb2d43a05899710bc5e40b"
+    "version": "0.7.3",
+    "digest": "bf36135b8e36fbc94e4942cdac99e2b5cb3d02c23f84d6a05841771e8b173b24"
   },
   "parameters": {
     "approval": false,
