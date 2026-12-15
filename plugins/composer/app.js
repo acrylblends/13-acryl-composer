@@ -881,6 +881,15 @@ function wire() {
     if (key) playChord(key.triads[0].numbers)
   })
   $('stop-prog').addEventListener('click', () => stopBacking())
+  const transport = document.querySelector('.transport')
+  const more = $('transport-more')
+  const setCompact = (compact) => {
+    transport.classList.toggle('compact', compact)
+    more.setAttribute('aria-expanded', String(!compact))
+  }
+  setCompact(true)
+  more.addEventListener('click', () => setCompact(!transport.classList.contains('compact')))
+
   $('tour').addEventListener('click', () => startTour())
   $('mode-switch').addEventListener('click', (event) => {
     const button = event.target.closest('button[data-mode]')
