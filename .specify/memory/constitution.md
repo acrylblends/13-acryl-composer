@@ -1,50 +1,42 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# ACRYL Composer Constitution
 
-## Core Principles
+The non-negotiables. They are short on purpose: every one of them has a proof we can run.
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## I. A feature is a plugin
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every capability is a folder under `plugins/` with an `index.ts` exporting `name`, `inject`, `apply(ctx)`, plus its
+row in `blend.yaml`. Nothing is wired into `src/`. A feature that cannot be switched off in Settings > Plugins is not
+finished.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+## II. Numbers are the source of truth
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Pitches are integers: `1 = C` … `12 = B`, sharps only, no flats, no enharmonic aliases. Letter names are a gloss that
+may be shown beside the numbers and must never be the stored form. Transposition is addition; an interval is a
+subtraction. A feature that needs flats internally stores numbers and converts at the edge.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+## III. Tests are the proof
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Pure logic (theory, parsing, generation, arrangement) lives in a module with no DOM and gets `node:test` coverage of
+its contract, including the odd cases. Anything a person sees gets a screenshot; anything they interact with gets a
+scripted check. A task closes when its proof passes, not when the code compiles.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## IV. One document, many views
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The working state — key, mode, sections, melody, style, tempo — is one persisted object. A screen is a view over it.
+Switching screens must never lose an edit and must never stop playback. Duplicated state is a defect.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## V. A feature ships with its documentation
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+A user-visible change adds or updates a section in `docs/index.html` and a screenshot in `docs/`, and its release notes
+name it. Docs that describe an older shell are a bug.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+## VI. Releases are aligned
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+A release touches five places in one commit range: `blend.yaml` (`version`, `id: acrylblends.composer`,
+`visibility: public`), `package.json`, `blend.lock.json`, the registry entry, and a `vX.Y.Z` tag. The registry is what
+boxes and desktop copies update from; the tag is what repository-sourced copies update from.
+
+## VII. The agent is a first-class operator
+
+Anything a person can do to the working document, the agent can do through a typed tool: `composer.command` is the
+channel, and every command is documented with its shape. A feature that only exists in the UI is half-built.
