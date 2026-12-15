@@ -50,6 +50,8 @@ parent scale. `1 3 5 6 8 10 12 13` is a major scale written out from C.
   it, then exports as MIDI.
 - **Tempo and transpose**: 50–150% and ±6 semitones, applied to what you hear and to the roll — transposition is
   addition in `1–12`.
+- **A sampled piano**: the Salamander Grand Piano, ~2 MB of samples shipped with the app, decoded once and played
+  offline (CC BY 3.0, see `assets/piano/ATTRIBUTION.txt`). The synth is only a fallback.
 - **Hook lab**: a lyric line's syllables become a rhythm, the key turns degrees into numbers, and four takes are
   offered on different contours and rhythm skeletons — keep one and it plays over the progression.
 - **Melody scratchpad**: record over the loop with a s d f g h j k (one per scale degree), quantised to 1/8, played back with the progression and exported as its own track.
