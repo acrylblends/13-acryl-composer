@@ -882,10 +882,16 @@ function wire() {
   })
   $('stop-prog').addEventListener('click', () => stopBacking())
   $('tour').addEventListener('click', () => startTour())
-  $('simple').addEventListener('change', (event) => applySimple(event.target.checked))
+  $('mode-switch').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-mode]')
+    if (!button) return
+    const simple = button.dataset.mode === 'simple'
+    applySimple(simple)
+    for (const option of document.querySelectorAll('#mode-switch button')) option.classList.toggle('on', option === button)
+  })
   $('tour-next').addEventListener('click', () => tourStep(tourAt + 1))
   $('tour-skip').addEventListener('click', () => tourStep(-1))
-  applySimple($('simple').checked)
+  applySimple(true)
 
   $('signature').addEventListener('change', (event) => {
     state.signature = event.target.value

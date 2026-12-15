@@ -139,7 +139,10 @@ function shell(base: string): string {
     </nav>
     <div class="side-search"><input id="screen-search" type="search" placeholder="search…" aria-label="Search screens"></div>
     <button id="tour" type="button" class="side-tour">Show me</button>
-    <label class="side-simple"><input id="simple" type="checkbox" checked> simple</label>
+    <div class="segmented" id="mode-switch" role="group" aria-label="Controls">
+      <button type="button" data-mode="simple" class="on">Simple</button>
+      <button type="button" data-mode="full">Full</button>
+    </div>
     <a class="side-docs" href="docs">Documentation →</a>
   </aside>
 
