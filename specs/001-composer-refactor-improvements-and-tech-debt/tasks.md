@@ -110,6 +110,9 @@ Every item names its proof; an item without one is a wish and does not belong he
 - [ ] **T059** Song memo and per-section notes, saved with the document. *Proof: persistence test.*
 - [ ] **T060** Quantise chart bars to 1/8 and 1/16. *Proof: tests on both grids.*
 
+- [ ] **T061** Effects sends per track: reverb and chorus, with a master return (the console in both reference apps has them). *Proof: a test that a send changes the mix; screenshot of the console.*
+- [ ] **T062** Recent files and a small library of what has been opened, beside the Pack. *Proof: persistence test; screenshot.*
+
 ## Deliberately not taken (and why)
 
 - **Hand assignment / hand colouring** (Orfeo): piano-practice tooling; our unit is the harmony, not a hand.
