@@ -10,6 +10,10 @@ Legend: **P0** must ship for 0.10.0 · **P1** next · **P2** after · proof is w
 - [ ] **T004** Context bar: key, mode, tempo, style, in the shell above the screens; every screen reads it. *Proof: screenshot of each screen with the bar.*
 - [ ] **T005** Focus mode: a toggle that collapses the wheel/key panels and gives the roll the height; remembered per user. *Proof: screenshot of both states; no layout JS.*
 
+## P0.5 — global search
+
+- [ ] **T005b** Global search in the shell: the title and description of every screen, plus the chord symbols and numbers of the current document; `/` focuses it, ↑/↓ moves, Enter opens, Esc closes. *Proof: keyboard script; a screenshot of the open results.*
+
 ## P1 — inspector and keyboard
 
 - [ ] **T006** Inspector rail: the selected chord's numbers, function, voicings, alternatives. *Proof: screenshot + one test of the data it shows.*

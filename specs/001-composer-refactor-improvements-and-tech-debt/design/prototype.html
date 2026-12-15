@@ -11,6 +11,15 @@
   a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
   .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border);padding:9px 16px;display:flex;gap:12px;align-items:baseline}
   .top b{font-size:13.5px}.top span{color:var(--muted);font-size:11.5px}
+  .top .search{position:relative;margin-left:auto;width:280px}
+  .top .search input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:7px;color:var(--fg);font:12.5px system-ui;padding:5px 10px}
+  .top .search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .top .hits{position:absolute;top:calc(100% + 5px);left:0;right:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:none;z-index:30}
+  .top .hits.on{display:block}
+  .top .hits a{display:block;padding:7px 10px;border-top:1px solid var(--border);color:var(--fg);font-size:12.5px}
+  .top .hits a:first-child{border-top:0}
+  .top .hits a:hover,.top .hits a.sel{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+  .top .hits small{display:block;color:var(--muted);font-size:11px}
   .app{display:grid;grid-template-columns:170px minmax(0,1fr);min-height:calc(100vh - 50px)}
   .rail{border-right:1px solid var(--border);padding:10px;font-size:12.5px;color:var(--muted)}
   .rail a{display:block;padding:5px 8px;border-radius:6px;color:var(--muted)}
@@ -60,7 +69,9 @@
 </style>
 </head>
 <body>
-<div class="top"><b>ACRYL Composer — prototype</b><span>annotate off to navigate · every card opens a screen · ← back returns</span></div>
+<div class="top"><b>ACRYL Composer — prototype</b><span>annotate off to navigate · every card opens a screen · ← back returns</span>
+  <div class="search"><input id="q" type="search" placeholder="search capabilities…  ( / )" autocomplete="off" aria-label="Search capabilities"><div class="hits" id="hits"></div></div>
+</div>
 <div class="app"><nav class="rail" id="rail"></nav><main id="view"></main></div>
 <div class="bottom"><span class="btn primary">Play</span><span class="btn">Stop</span><span class="num">100 BPM</span><span class="chip">key 4 D#</span><span class="chip">style drive</span><span>·</span><span class="muted">global, on every screen</span></div>
 
@@ -160,6 +171,37 @@ function route() {
   rail.innerHTML = `<a href="#/" class="${cap ? '' : 'on'}">All</a>` + C.slice(0,6).map(([cid,,t]) => `<a href="#/${cid}" class="${cap && cap[0] === cid ? 'on' : ''}">${t}</a>`).join('')
   scrollTo(0, 0)
 }
+// Search: filter the capabilities by title and description, Enter opens the first, Esc closes.
+const q = document.getElementById('q'), hits = document.getElementById('hits')
+let picked = 0
+const matches = (needle) => {
+  const n = needle.toLowerCase()
+  return C.filter(([, , title, , blurb]) => (title + ' ' + blurb).toLowerCase().includes(n))
+}
+function renderHits() {
+  const found = q.value.trim() === '' ? [] : matches(q.value)
+  picked = 0
+  hits.innerHTML = found.length === 0
+    ? '<a href="#" aria-disabled="true">no capability matches</a>'
+    : found.map(([id, n, title, , blurb], i) => `<a href="#/${id}" data-i="${i}" class="${i === 0 ? 'sel' : ''}"><b>${title}</b><small>${n} · ${blurb}</small></a>`).join('')
+  hits.classList.toggle('on', q.value.trim() !== '')
+  hits.querySelectorAll('a[data-i]').forEach((a) => a.addEventListener('click', () => { q.value = ''; hits.classList.remove('on') }))
+}
+q.addEventListener('input', renderHits)
+q.addEventListener('focus', renderHits)
+q.addEventListener('keydown', (e) => {
+  const links = [...hits.querySelectorAll('a[data-i]')]
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault()
+    links[picked]?.classList.remove('sel')
+    picked = (picked + (e.key === 'ArrowDown' ? 1 : links.length - 1)) % Math.max(1, links.length)
+    links[picked]?.classList.add('sel')
+  }
+  if (e.key === 'Enter' && links[picked]) { location.hash = links[picked].getAttribute('href'); q.value = ''; hits.classList.remove('on') }
+  if (e.key === 'Escape') { q.value = ''; hits.classList.remove('on'); q.blur() }
+})
+addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus() } })
+document.addEventListener('click', (e) => { if (!e.target.closest('.search')) hits.classList.remove('on') })
 addEventListener('hashchange', route); route()
 </script>
 </body>
