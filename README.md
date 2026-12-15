@@ -5,6 +5,8 @@
 A composer's harmony workstation, in numbers. Pick a key on the circle of fifths, see its chords and modes, find the
 scales that fit a chord (and the chords that fit a scale), and audition the Unison MIDI chord pack by shape.
 
+It is five screens — Compose, Identify, Hook, Chart, Pack — around one transport bar.
+
 It is an ACRYL Blend: a Cordis app whose every part is a plugin, with the ACRYL agent built in. **It opens on the
 composer** — the instrument is the first screen, not a starter page.
 
@@ -59,6 +61,7 @@ parent scale. `1 3 5 6 8 10 12 13` is a major scale written out from C.
   twelve numbers, with the keys lit while each note sounds. Written from scratch after Orfeo's idea, not from its code
   (see [CLEAN-ROOM.md](CLEAN-ROOM.md)).
 - **Rhythm styles**: block chords, pop, ballad or drive — a generated kit, bass line and comping, with a fill every fourth bar, played live and exported as separate tracks (drums on channel 10).
+- **Charts**: paste a lead-sheet chart with sections and `%` repeats; it becomes sections of bars and plays as a song.
 - **Progression editing**: move, duplicate, remove, borrow (iv, bVI, bVII, bIII, bII), add a bass, and export as many tracks as you have; kept in the browser.
 
 ## The agent
