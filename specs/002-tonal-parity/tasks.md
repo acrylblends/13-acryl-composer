@@ -15,7 +15,7 @@ milestone view. Proofs are unchanged.
 - [x] **T067** Scale families side by side, and which modes fit a chord. *Proof: tests over major/harmonic minor.*
 - [x] **T070** Rhythm patterns: claves and the remaining metrics. *Proof: tests for the metrics; screenshot rhythms.png.*
 - [x] **T068** Harmonies in thirds, sixths and tenths under a melody. *Proof: interval tests; screenshot.*
-6. [ ] **T069** Progression voicings: voice leading, tensions, rootless, So What, spread. *Proof: no voice moves more than a fifth; screenshot.*
+- [x] **T069** Progression voicings: voice leading, tensions, rootless, So What, spread. *Proof: no voice moves more than a fifth; screenshot.*
 7. [ ] **T073** Chart-level reharmonization heard in sequence, melody following. *Proof: ii–V–I and modal tune tests.*
 - [x] **T065** Chart repeats `|: :|`, numbered endings, D.S., To Coda and Fine. *Proof: playback order asserted; screenshot endings.png.*
 9. [ ] **T066** Chart analysis: notes, family, complexity and numeral per symbol. *Proof: table on the standard chart.*
@@ -36,7 +36,7 @@ the version. The order is the dependency order.
 | 4 | T065 chart reader depth — numbered endings, D.S. al Coda | **0.23.0** | done |
 | 5 | T070 rhythm patterns remainder — claves, metrics | **0.24.0** | done |
 | 6 | T068 interval harmonies — thirds, sixths, tenths | **0.25.0** | done |
-| 7 | T069 progression voicings — voice leading, tensions | 0.26.0 | queued |
+| 7 | T069 progression voicings — voice leading, tensions | **0.26.0** | done |
 | 8 | T073 chart-level reharmonizer — heard in sequence, melody follows | 0.27.0 | queued |
 | 6 | T066 chart analysis — notes, family, complexity, numeral | 0.28.0 | queued |
 | 9 | T074 song roadmap — playlists, key areas, pivots | 0.29.0 | queued |

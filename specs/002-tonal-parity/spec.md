@@ -21,14 +21,14 @@ same musical work, from the UI and from the agent, in numbers.
 | Chart reader | partial — repeats, endings, D.S. and Coda play; per-symbol analysis remains | T066 |
 | Scale families | adopted — nine families, 63 modes side by side, chord-fit filter | — |
 | Scale harmonizer | adopted — chords per note, thirds/sixths/tenths, consonance | — |
-| Voicings | partial — per-chord; no progression voice leading or tensions | T069 |
+| Voicings | adopted — rootless, So What, tensions, voice leading across the progression | — |
 | Rhythm patterns | adopted — Euclidean, claves, metrics, meters | — |
 | Note patterns | partial — Hook contours only | T071 |
 | Walking bass | adopted — root/third/fifth/approach line | — |
 | Reharmonizer | partial — per-chord alternatives; chart-level missing | T073 |
 | Song roadmap | partial — sections, bars, pivots as a module | T074 |
 
-**Adopted: 8 / 12.** Partial: 4. Missing: 0 apps, but their depth is the work.
+**Adopted: 9 / 12.** Partial: 3. Missing: 0 apps, but their depth is the work.
 
 ## In scope
 
