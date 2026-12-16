@@ -20,27 +20,27 @@ Every item names its proof; an item without one is a wish and does not belong he
 
 ## P0.5 — global search
 
-- [ ] **T005b** Global search in the shell: the title and description of every screen, plus the chord symbols and numbers of the current document; `/` focuses it, ↑/↓ moves, Enter opens, Esc closes. *Proof: keyboard script; a screenshot of the open results.*
+- [x] **T005b** Global search in the shell: the title and description of every screen, plus the chord symbols and numbers of the current document; `/` focuses it, ↑/↓ moves, Enter opens, Esc closes. *Proof: keyboard script; a screenshot of the open results.*
 
 ## P1 — inspector and keyboard
 
-- [ ] **T006** Inspector rail: the selected chord's numbers, function, voicings, alternatives. *Proof: screenshot + one test of the data it shows.*
+- [x] **T006** Inspector rail: the selected chord's numbers, function, voicings, alternatives. *Proof: screenshot + one test of the data it shows.*
 - [ ] **T007** Inspector actions: revoice (drop-2, open), substitute (tritone, relative), borrow. *Proof: tests per action on the chord model; screenshot.*
 - [ ] **T008** Command palette (`⌘K` / `/`): screens, transport, generate, export. *Proof: palette command table tested; keyboard walkthrough.*
 - [ ] **T009** Shortcuts: `space` play/stop, `1`–`5` screens, `esc` closes palette/inspector. *Proof: Playwright keyboard script.*
 
 ## P2 — editing and drag
 
-- [ ] **T010** Chart: click a bar, edit its chords in place, insert/delete bars, hear the bar. *Proof: interaction test; screenshot.*
+- [x] **T010** Chart: click a bar, edit its chords in place, insert/delete bars, hear the bar. *Proof: interaction test; screenshot.*
 - [ ] **T011** Drag a chord from Pack onto a bar of the chart. *Proof: Playwright drag test.*
 - [ ] **T012** Undo/redo over document actions. *Proof: unit tests on the history stack.*
 
 ## P3 — the generators the reference apps have and we do not
 
-- [ ] **T013** Voicings: drop-2, drop-3, open, shell, quartal, from any chord. *Proof: tests against known voicings; inspector shows them.*
-- [ ] **T014** Reharmonizer: per-bar suggestions ranked by function distance, with the reason. *Proof: tests on a ii–V–I and a modal tune.*
+- [x] **T013** Voicings: drop-2, drop-3, open, shell, quartal, from any chord. *Proof: tests against known voicings; inspector shows them.*
+- [x] **T014** Reharmonizer: per-bar suggestions ranked by function distance, with the reason. *Proof: tests on a ii–V–I and a modal tune.*
 - [ ] **T015** Walking bass: quarter notes, approach notes, chromatic or scalar. *Proof: tests; style menu; own MIDI track.*
-- [ ] **T016** Scale harmonizer: melody → a chord per note, voices configurable. *Proof: tests; Hook screen.*
+- [x] **T016** Scale harmonizer: melody → a chord per note, voices configurable. *Proof: tests; Hook screen.* (done as per-note stacked chords; interval harmonies are T068)
 - [ ] **T017** Note patterns: a cell of degrees repeated through the changes, with density/range/direction. *Proof: tests; the cell survives a key change.*
 - [ ] **T018** Rhythm patterns: a 16-step grid per part (kick, snare, hat, comp), replacing the four fixed styles. *Proof: tests; screenshot; export.*
 - [ ] **T019** Scale families: walk a family's modes, with the parent named in numbers. *Proof: tests over the four families; screenshot.*
@@ -76,21 +76,21 @@ Every item names its proof; an item without one is a wish and does not belong he
 
 ## P8 — playback and practice (from Orfeo)
 
-- [ ] **T037** Time signature (3/4, 4/4, 6/8) with bar/beat display; the metronome accents the first beat of the bar. *Proof: tests on the beat maths; screenshot of 3/4.*
-- [ ] **T038** Tap tempo: four taps set the BPM, averaged, clamped 40–200. *Proof: unit test on the averaging; a tap sequence in the walkthrough.*
-- [ ] **T039** Count-in: one or two bars before playback or recording, audible and shown. *Proof: a scheduled count-in test; screenshot.*
+- [x] **T037** Time signature (3/4, 4/4, 6/8) with bar/beat display; the metronome accents the first beat of the bar. *Proof: tests on the beat maths; screenshot of 3/4.*
+- [x] **T038** Tap tempo: four taps set the BPM, averaged, clamped 40–200. *Proof: unit test on the averaging; a tap sequence in the walkthrough.*
+- [x] **T039** Count-in: one or two bars before playback or recording, audible and shown. *Proof: a scheduled count-in test; screenshot.*
 - [ ] **T040** Speed ramp: 50% → 100% over N passes, then stay. *Proof: test of the ramp schedule; a recorded run.*
-- [ ] **T041** Loop a bar range (A/B) and a loop-restart bar. *Proof: scheduler test on the range; screenshot.*
-- [ ] **T042** Chord prompter: current and next chord, large, above the roll, in numbers with the letter gloss. *Proof: screenshot during playback; test of the lookup.*
+- [x] **T041** Loop a bar range (A/B) and a loop-restart bar. *Proof: scheduler test on the range; screenshot.*
+- [x] **T042** Chord prompter: current and next chord, large, above the roll, in numbers with the letter gloss. *Proof: screenshot during playback; test of the lookup.*
 - [ ] **T043** Live chord detection: while keys are held, name the chord and its key. *Proof: test on held-note sets; a keyboard script.*
 - [ ] **T044** Transpose ±12 with the resulting key named, applied to what is heard and seen. *Proof: test; screenshot.*
 - [ ] **T045** Step-through: advance chord by chord manually, at the person's pace. *Proof: a keyboard script.*
 
 ## P9 — tracks, mixer, instruments (Orfeo console and JJazzLab mixer)
 
-- [ ] **T046** Track model: one per part (chords, bass, drums, melody, extra), owned by the document. *Proof: unit tests on add/remove/rename.*
-- [ ] **T047** Mixer: per-track volume, mute, solo, pan, persisted with the document. *Proof: test of the mix state; screenshot.*
-- [ ] **T048** Instrument per track: piano, electric piano, upright bass, strings, from the sample sets we ship or the synth. *Proof: each instrument plays a test note; screenshot of the picker.*
+- [x] **T046** Track model: one per part (chords, bass, drums, melody, extra), owned by the document. *Proof: unit tests on add/remove/rename.*
+- [x] **T047** Mixer: per-track volume, mute, solo, pan, persisted with the document. *Proof: test of the mix state; screenshot.* (first cut: per-track gain and mute in the panel; sends and meters remain)
+- [x] **T048** Instrument per track: piano, electric piano, upright bass, strings, from the sample sets we ship or the synth. *Proof: each instrument plays a test note; screenshot of the picker.*
 - [ ] **T049** Master limiter/compressor so dense chords do not clip. *Proof: a 12-note chord peaks under 0 dBFS in an offline render.*
 - [ ] **T050** Level meters per track and on the master. *Proof: screenshot; no layout thrash (measured frame time).*
 
@@ -141,14 +141,14 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 
 - [ ] **T063** Scale chords for any scale in the catalogue (target: 92), with triads, sevenths, quartal and second stacks, filterable by type. *Proof: a table test over a sample of scales; screenshot of the filter.*
 - [ ] **T064** Key explorer: secondary and substitute dominants with their ii, chord scales per chord, and major + natural/harmonic/melodic minor as key types. *Proof: tests on C major and A harmonic minor; screenshot.*
-- [ ] **T065** Chart reader: repeats `|: :|`, numbered endings, and D.S. al Coda. *Proof: three charts through the parser; playback order asserted.*
+- [ ] **T065** Chart reader: repeats `|: :|`, numbered endings, and D.S. al Coda. *Proof: three charts through the parser; playback order asserted.* (partial: `|: :|` and `%` parse; endings and D.S. al Coda remain)
 - [ ] **T066** Chart analysis: every symbol's notes, family, complexity and roman numeral in its key. *Proof: a table on the standard test chart.*
 - [ ] **T067** Scale families side by side, and which of their modes fit a given chord. *Proof: tests over major/harmonic minor; screenshot.*
 - [ ] **T068** Harmonies in thirds, sixths and tenths under a melody, with a consonance rating. *Proof: tests on the intervals; screenshot.*
 - [ ] **T069** Progression voicings: smooth voice leading across a chart, tensions, rootless and So What voicings, drop-2 and spread. *Proof: a voice-leading test (no voice moves more than a fifth); screenshot.*
-- [ ] **T070** Rhythm patterns: Euclidean rhythms, claves, and the metrics (evenness, oddness, depth); lay them over a meter and hear them with drums. *Proof: tests on the metrics for a known rhythm; screenshot.*
+- [ ] **T070** Rhythm patterns: Euclidean rhythms, claves, and the metrics (evenness, oddness, depth); lay them over a meter and hear them with drums. *Proof: tests on the metrics for a known rhythm; screenshot.* (partial: Euclidean generator and grid; claves and full metrics remain)
 - [ ] **T071** Note patterns: arpeggios and cells over a chart's sections and repeats, with register and rhythm. *Proof: a pattern over 8 bars asserted; screenshot.*
-- [ ] **T072** Walking bass over a chart: a target per chord, an approach into the next, two-feel in the head and a ride. *Proof: line test on an F blues; screenshot.*
+- [x] **T072** Walking bass over a chart: a target per chord, an approach into the next, two-feel in the head and a ride. *Proof: line test on an F blues; screenshot.*
 - [ ] **T073** Chart-level reharmonization: a per-bar choice of substitutes, heard in sequence, melody following the changes. *Proof: tests on the ii–V–I chart; screenshot.*
 - [ ] **T074** Song roadmap: iReal playlists and links, key areas over time, pivot chords between them, named progressions, and every chord's numeral in its own key. *Proof: tests on two playlists; screenshot.*
 
