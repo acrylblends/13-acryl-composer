@@ -16,7 +16,7 @@ milestone view. Proofs are unchanged.
 - [x] **T070** Rhythm patterns: claves and the remaining metrics. *Proof: tests for the metrics; screenshot rhythms.png.*
 - [x] **T068** Harmonies in thirds, sixths and tenths under a melody. *Proof: interval tests; screenshot.*
 - [x] **T069** Progression voicings: voice leading, tensions, rootless, So What, spread. *Proof: no voice moves more than a fifth; screenshot.*
-7. [ ] **T073** Chart-level reharmonization heard in sequence, melody following. *Proof: ii–V–I and modal tune tests.*
+- [x] **T073** Chart-level reharmonization heard in sequence, melody following. *Proof: ii–V–I and modal tune tests.*
 - [x] **T065** Chart repeats `|: :|`, numbered endings, D.S., To Coda and Fine. *Proof: playback order asserted; screenshot endings.png.*
 9. [ ] **T066** Chart analysis: notes, family, complexity and numeral per symbol. *Proof: table on the standard chart.*
 10. [ ] **T074** Song roadmap: iReal playlists, key areas over time, pivots, named progressions. *Proof: two playlists; screenshot.*

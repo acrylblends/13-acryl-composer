@@ -25,10 +25,10 @@ same musical work, from the UI and from the agent, in numbers.
 | Rhythm patterns | adopted — Euclidean, claves, metrics, meters | — |
 | Note patterns | partial — Hook contours only | T071 |
 | Walking bass | adopted — root/third/fifth/approach line | — |
-| Reharmonizer | partial — per-chord alternatives; chart-level missing | T073 |
+| Reharmonizer | adopted — per-chord alternatives and chart-level audition | — |
 | Song roadmap | partial — sections, bars, pivots as a module | T074 |
 
-**Adopted: 9 / 12.** Partial: 3. Missing: 0 apps, but their depth is the work.
+**Adopted: 10 / 12.** Partial: 2. Missing: 0 apps, but their depth is the work.
 
 ## In scope
 
