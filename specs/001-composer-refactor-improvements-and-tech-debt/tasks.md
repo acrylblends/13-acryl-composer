@@ -143,7 +143,7 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 - [x] **T064** Key explorer: secondary and substitute dominants with their ii, chord scales per chord, and major + natural/harmonic/melodic minor as key types. *Proof: tests on C major and A harmonic minor; panel in Identify; screenshot key-explorer.png.*
 - [ ] **T065** Chart reader: repeats `|: :|`, numbered endings, and D.S. al Coda. *Proof: three charts through the parser; playback order asserted.* (partial: `|: :|` and `%` parse; endings and D.S. al Coda remain)
 - [ ] **T066** Chart analysis: every symbol's notes, family, complexity and roman numeral in its key. *Proof: a table on the standard test chart.*
-- [ ] **T067** Scale families side by side, and which of their modes fit a given chord. *Proof: tests over major/harmonic minor; screenshot.*
+- [x] **T067** Scale families side by side, and which of their modes fit a given chord. *Proof: tests over major/harmonic minor; panel in Identify with a chord filter; screenshot families.png.*
 - [ ] **T068** Harmonies in thirds, sixths and tenths under a melody, with a consonance rating. *Proof: tests on the intervals; screenshot.*
 - [ ] **T069** Progression voicings: smooth voice leading across a chart, tensions, rootless and So What voicings, drop-2 and spread. *Proof: a voice-leading test (no voice moves more than a fifth); screenshot.*
 - [ ] **T070** Rhythm patterns: Euclidean rhythms, claves, and the metrics (evenness, oddness, depth); lay them over a meter and hear them with drums. *Proof: tests on the metrics for a known rhythm; screenshot.* (partial: Euclidean generator and grid; claves and full metrics remain)
