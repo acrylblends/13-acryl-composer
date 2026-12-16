@@ -11,7 +11,7 @@ milestone view. Proofs are unchanged.
 ## Partial, in dependency order
 
 - [x] **T063** Scale chords: any of 92 scales, triads/sevenths/quartal/second stacks, filter by type. *Proof: table test; screenshot.*
-2. [ ] **T064** Key explorer: secondary and substitute dominants with their ii, chord scales, major + three minors. *Proof: tests on C major and A harmonic minor.*
+- [x] **T064** Key explorer: secondary and substitute dominants with their ii, chord scales, major + three minors. *Proof: tests on C major and A harmonic minor.*
 3. [ ] **T067** Scale families side by side, and which modes fit a chord. *Proof: tests over major/harmonic minor.*
 4. [ ] **T070** Rhythm patterns: claves and the remaining metrics. *Proof: tests for the metrics; screenshot.*
 5. [ ] **T068** Harmonies in thirds, sixths and tenths under a melody. *Proof: interval tests; screenshot.*
