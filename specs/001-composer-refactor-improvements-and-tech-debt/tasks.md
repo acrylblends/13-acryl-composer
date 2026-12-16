@@ -139,7 +139,7 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 | Reharmonizer | per-chord alternatives in the inspector | **T073** |
 | Song roadmap | sections and bars | **T074** |
 
-- [ ] **T063** Scale chords for any scale in the catalogue (target: 92), with triads, sevenths, quartal and second stacks, filterable by type. *Proof: a table test over a sample of scales; screenshot of the filter.*
+- [ ] **T063** Scale chords for any scale in the catalogue (target: 92), with triads, sevenths, quartal and second stacks, filterable by type. *Proof: a table test over a sample of scales; screenshot of the filter.* (partial: stack thirds/fourths/seconds, size 3-5, any scale length, 57 of 92 scales, picker in the key panel)
 - [ ] **T064** Key explorer: secondary and substitute dominants with their ii, chord scales per chord, and major + natural/harmonic/melodic minor as key types. *Proof: tests on C major and A harmonic minor; screenshot.*
 - [ ] **T065** Chart reader: repeats `|: :|`, numbered endings, and D.S. al Coda. *Proof: three charts through the parser; playback order asserted.* (partial: `|: :|` and `%` parse; endings and D.S. al Coda remain)
 - [ ] **T066** Chart analysis: every symbol's notes, family, complexity and roman numeral in its key. *Proof: a table on the standard test chart.*
