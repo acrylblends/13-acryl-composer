@@ -17,7 +17,7 @@ milestone view. Proofs are unchanged.
 5. [ ] **T068** Harmonies in thirds, sixths and tenths under a melody. *Proof: interval tests; screenshot.*
 6. [ ] **T069** Progression voicings: voice leading, tensions, rootless, So What, spread. *Proof: no voice moves more than a fifth; screenshot.*
 7. [ ] **T073** Chart-level reharmonization heard in sequence, melody following. *Proof: ii–V–I and modal tune tests.*
-8. [ ] **T065** Chart repeats `|: :|` done; numbered endings and D.S. al Coda remain. *Proof: playback order asserted.*
+- [x] **T065** Chart repeats `|: :|`, numbered endings, D.S., To Coda and Fine. *Proof: playback order asserted; screenshot endings.png.*
 9. [ ] **T066** Chart analysis: notes, family, complexity and numeral per symbol. *Proof: table on the standard chart.*
 10. [ ] **T074** Song roadmap: iReal playlists, key areas over time, pivots, named progressions. *Proof: two playlists; screenshot.*
 11. [ ] **T071** Note patterns: arpeggios and cells through a chart. *Proof: 8 bars asserted; screenshot.*
@@ -33,7 +33,7 @@ the version. The order is the dependency order.
 | 1 | T063 scale chords — 92 scales, thirds/fourths/seconds | **0.20.0** | done |
 | 2 | T064 key explorer — secondary dominants, their ii, chord scales, four key types | **0.21.0** | done |
 | 3 | T067 scale families — nine families, 63 modes, chord filter | **0.22.0** | done |
-| 4 | T065 chart reader depth — numbered endings, D.S. al Coda | 0.23.0 | next |
+| 4 | T065 chart reader depth — numbered endings, D.S. al Coda | **0.23.0** | done |
 | 5 | T070 rhythm patterns remainder — claves, metrics | 0.24.0 | queued |
 | 6 | T068 interval harmonies — thirds, sixths, tenths | 0.25.0 | queued |
 | 7 | T069 progression voicings — voice leading, tensions | 0.26.0 | queued |

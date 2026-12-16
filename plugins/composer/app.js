@@ -1475,6 +1475,11 @@ function playSong(fromLabel = null) {
       for (const offset of events.snare) drumHit(context, 'snare', at + offset * beat)
       for (const offset of events.hat) drumHit(context, 'hat', at + offset * beat, 0.6)
       if (state.metronome) for (let b = 0; b < 4; b++) clickAt(context, at + b * beat, b === 0)
+      const numbers = bar.chords[0]?.numbers ?? []
+      if (numbers.length > 0) {
+        const when = Math.max(0, (at - context.currentTime) * 1000)
+        setTimeout(() => prompt(`${numbers.map(nameOf).join(' ')} \u00b7 ${numbers.join(' ')}`, `bar ${bar.text}`), when)
+      }
       at += barLength
       barNumber += 1
     }
