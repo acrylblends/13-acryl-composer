@@ -403,12 +403,16 @@ export interface StackOptions {
 
 export function chordsOf(root: N, id: string, options: StackOptions = {}): DiatonicChord[] {
   const scale = BY_ID.get(id)
-  if (!scale || scale.intervals.length !== 7) return []
+  if (!scale || scale.intervals.length < 3) return []
   const skip = options.stack === 'fourths' ? 3 : options.stack === 'seconds' ? 1 : 2
   const size = Math.max(3, Math.min(5, options.size ?? (options.sevenths === false ? 3 : 4)))
-  const ext = [...scale.intervals, ...scale.intervals.map((i) => i + 12), ...scale.intervals.map((i) => i + 24)]
+  // Any scale length: a pentatonic gets five chords, a diminished scale eight. The extension is long enough that
+  // the highest stack still reaches its top note without wrapping past the last octave we built.
+  const degrees = scale.intervals.length
+  const octaves = Math.max(3, Math.ceil((degrees + (size - 1) * skip) / degrees))
+  const ext = Array.from({ length: octaves }, (_, octave) => scale.intervals.map((i) => i + 12 * octave)).flat()
   const rows: DiatonicChord[] = []
-  for (let degree = 0; degree < 7; degree++) {
+  for (let degree = 0; degree < degrees; degree++) {
     const rel = Array.from({ length: size }, (_, k) => ext[degree + k * skip])
     const ivs = [...new Set(rel.map((v) => mod(v - ext[degree], 12)))].sort((a, b) => a - b)
     const numbers = ivs.map((i) => transpose(root, ext[degree] + i))
@@ -425,7 +429,7 @@ export function chordsOf(root: N, id: string, options: StackOptions = {}): Diato
       relative: numbers.map((n) => interval(numbers[0] ?? root, n) + 1),
       symbol,
       intervals: ivs,
-      function: FUNCTION_BY_DEGREE[degree] ?? 'tonic',
+      function: FUNCTION_BY_DEGREE[degree % 7] ?? 'tonic',
     })
   }
   return rows

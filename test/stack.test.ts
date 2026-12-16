@@ -26,6 +26,15 @@ test('non-tertian stacks carry a q or s instead of a question mark', () => {
   assert.equal(chordsOf(1, 'major:0')[0]?.symbol, 'Cmaj7', 'tertian names are untouched')
 })
 
+test('a five-note scale gives five chords, a whole-tone scale six', () => {
+  const pentatonic = chordsOf(1, 'pentatonic:major', { size: 3 })
+  assert.equal(pentatonic.length, 5)
+  assert.deepEqual(pentatonic[0]?.numbers, [1, 5, 10], 'C E A — thirds through a five-note scale')
+  const wholeTone = chordsOf(1, 'symmetric:wholeTone', { size: 3 })
+  assert.equal(wholeTone.length, 6)
+  assert.equal(chordsOf(1, 'major:0').length, 7, 'sevenths still give seven')
+})
+
 test('size is clamped and a sevenths:false still gives a triad', () => {
   assert.equal(chordsOf(1, 'major:0', { sevenths: false })[0]?.numbers.length, 3)
   assert.equal(chordsOf(1, 'major:0', { size: 99 })[0]?.numbers.length, 5)
