@@ -150,7 +150,7 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 - [ ] **T071** Note patterns: arpeggios and cells over a chart's sections and repeats, with register and rhythm. *Proof: a pattern over 8 bars asserted; screenshot.*
 - [x] **T072** Walking bass over a chart: a target per chord, an approach into the next, two-feel in the head and a ride. *Proof: line test on an F blues; screenshot.*
 - [x] **T073** Chart-level reharmonization: a per-bar choice of substitutes, heard in sequence, melody following the changes. *Proof: tests on the ii–V–I chart; Chart screen; screenshot reharmonize.png.*
-- [ ] **T074** Song roadmap: iReal playlists and links, key areas over time, pivot chords between them, named progressions, and every chord's numeral in its own key. *Proof: tests on two playlists; screenshot.*
+- [x] **T074** Song roadmap: iReal playlists and links, key areas over time, pivot chords between them, named progressions, and every chord's numeral in its own key. *Proof: tests on two playlists; Roadmap view on the Chart screen; screenshot roadmap.png.*
 
 ## Debt ledger (append-only)
 

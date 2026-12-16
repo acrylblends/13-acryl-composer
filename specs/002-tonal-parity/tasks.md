@@ -19,7 +19,7 @@ milestone view. Proofs are unchanged.
 - [x] **T073** Chart-level reharmonization heard in sequence, melody following. *Proof: ii–V–I and modal tune tests.*
 - [x] **T065** Chart repeats `|: :|`, numbered endings, D.S., To Coda and Fine. *Proof: playback order asserted; screenshot endings.png.*
 - [x] **T066** Chart analysis: notes, family, complexity and numeral per symbol. *Proof: table on the standard chart.*
-10. [ ] **T074** Song roadmap: iReal playlists, key areas over time, pivots, named progressions. *Proof: two playlists; screenshot.*
+- [x] **T074** Song roadmap: iReal playlists, key areas over time, pivots, named progressions. *Proof: two playlists; screenshot.*
 11. [ ] **T071** Note patterns: arpeggios and cells through a chart. *Proof: 8 bars asserted; screenshot.*
 
 ## Stages — one release per point

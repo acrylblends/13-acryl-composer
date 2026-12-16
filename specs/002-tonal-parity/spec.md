@@ -26,9 +26,9 @@ same musical work, from the UI and from the agent, in numbers.
 | Note patterns | partial — Hook contours only | T071 |
 | Walking bass | adopted — root/third/fifth/approach line | — |
 | Reharmonizer | adopted — per-chord alternatives and chart-level audition | — |
-| Song roadmap | partial — sections, bars, pivots as a module | T074 |
+| Song roadmap | adopted — key areas over time, pivots, numerals, named progressions | — |
 
-**Adopted: 11 / 12.** Partial: 1. Missing: 0 apps, but their depth is the work.
+**Adopted: 11 / 12.** Partial: 1 (Note patterns). Missing: 0 apps, but their depth is the work.
 
 ## In scope
 
