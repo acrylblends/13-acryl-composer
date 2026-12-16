@@ -120,6 +120,38 @@ Every item names its proof; an item without one is a wish and does not belong he
 - **VST / FluidSynth / virtual MIDI cables** (JJazzLab, Orfeo): desktop plugin hosting; the web app cannot host a VST, and we ship samples instead.
 - **A full rhythm-engine GUI** (JJazzLab's groove editor): T018 and T056 cover the need as patterns and variations; a groove DSL is a separate milestone.
 
+## Tonal.js app parity (audit 2026-12-16)
+
+The reference is the Tonal apps index: twelve apps. Five we cover in some form; seven are partial or missing.
+
+| Tonal app | Ours today | Task |
+|---|---|---|
+| Chord finder | Identify + `/harmony/chord` | covered; T020 for inversion cycling |
+| Scale chords | key panel: diatonic sevenths of 9 scales | **T063** |
+| Key explorer | wheel, key, modes, related scales | **T064** |
+| Chart reader | sections, bars, `%`, edit in place | **T065, T066** |
+| Scale families | modes on a root, parent named | **T067** |
+| Scale harmonizer | per-note stacked chords (0.11) | **T068** |
+| Voicings | per-chord inversions, drop, shell, quartal | **T069** |
+| Rhythm patterns | four fixed styles | **T070** |
+| Note patterns | Hook contours; no pattern through a chart | **T071** |
+| Walking bass | roots and fifths only | **T072** |
+| Reharmonizer | per-chord alternatives in the inspector | **T073** |
+| Song roadmap | sections and bars | **T074** |
+
+- [ ] **T063** Scale chords for any scale in the catalogue (target: 92), with triads, sevenths, quartal and second stacks, filterable by type. *Proof: a table test over a sample of scales; screenshot of the filter.*
+- [ ] **T064** Key explorer: secondary and substitute dominants with their ii, chord scales per chord, and major + natural/harmonic/melodic minor as key types. *Proof: tests on C major and A harmonic minor; screenshot.*
+- [ ] **T065** Chart reader: repeats `|: :|`, numbered endings, and D.S. al Coda. *Proof: three charts through the parser; playback order asserted.*
+- [ ] **T066** Chart analysis: every symbol's notes, family, complexity and roman numeral in its key. *Proof: a table on the standard test chart.*
+- [ ] **T067** Scale families side by side, and which of their modes fit a given chord. *Proof: tests over major/harmonic minor; screenshot.*
+- [ ] **T068** Harmonies in thirds, sixths and tenths under a melody, with a consonance rating. *Proof: tests on the intervals; screenshot.*
+- [ ] **T069** Progression voicings: smooth voice leading across a chart, tensions, rootless and So What voicings, drop-2 and spread. *Proof: a voice-leading test (no voice moves more than a fifth); screenshot.*
+- [ ] **T070** Rhythm patterns: Euclidean rhythms, claves, and the metrics (evenness, oddness, depth); lay them over a meter and hear them with drums. *Proof: tests on the metrics for a known rhythm; screenshot.*
+- [ ] **T071** Note patterns: arpeggios and cells over a chart's sections and repeats, with register and rhythm. *Proof: a pattern over 8 bars asserted; screenshot.*
+- [ ] **T072** Walking bass over a chart: a target per chord, an approach into the next, two-feel in the head and a ride. *Proof: line test on an F blues; screenshot.*
+- [ ] **T073** Chart-level reharmonization: a per-bar choice of substitutes, heard in sequence, melody following the changes. *Proof: tests on the ii–V–I chart; screenshot.*
+- [ ] **T074** Song roadmap: iReal playlists and links, key areas over time, pivot chords between them, named progressions, and every chord's numeral in its own key. *Proof: tests on two playlists; screenshot.*
+
 ## Debt ledger (append-only)
 
 - [ ] **D001** `app.js` is ~1,300 lines; split into `screens/`, `transport.js`, `inspector.js`. *Proof: no behaviour change, tests green.*
