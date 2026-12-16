@@ -142,7 +142,7 @@
     {
       "name": "composer",
       "origin": "local",
-      "digest": "sha256:38659381b8e44d107533142cfc32964009f5095a4f2a52616f69925755d6b86b",
+      "digest": "sha256:9eea7c887fb7fc66df28433ce268f8b916859cd7d80e80979b07d0a19de7b440",
       "source": "plugins/composer"
     },
     {
