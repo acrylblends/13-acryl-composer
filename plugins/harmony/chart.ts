@@ -16,6 +16,16 @@ export interface ChartBar {
   readonly repeat: boolean
   /** The line as written, for the page to show. */
   readonly text: string
+  /** The numbered ending this bar belongs to (`[1]`, `[2]`), when the chart writes one. */
+  readonly ending?: number
+  /** A navigation mark written on its own: `D.S.`, `D.C.`, `Fine`, `To Coda`, `Coda`. */
+  readonly directive?: string
+}
+
+const DIRECTIVES = ['d.s.', 'd.c.', 'fine', 'to coda', 'coda', 'd.s. al coda', 'd.s. al fine', 'd.c. al fine']
+const directiveOf = (text: string): string | undefined => {
+  const lower = text.toLowerCase().trim()
+  return DIRECTIVES.includes(lower) ? text.trim() : undefined
 }
 
 export interface ChartSection {
@@ -43,6 +53,7 @@ export function parseChart(input: string): Chart {
   let current: ChartBar[] = []
   let previous: ChartBar | null = null
   let repeatFrom = -1
+  let ending: number | undefined
 
   const commit = (): void => {
     if (current.length > 0) sections.push({ label, bars: current })
@@ -55,14 +66,28 @@ export function parseChart(input: string): Chart {
   for (const part of parts) {
     const marker = /^\[([^\]]+)\]$/.exec(part.trim())
     if (marker) {
+      // [1], [2] … are numbered endings inside the current section, not new sections.
+      if (/^\d+$/.test(marker[1] ?? '')) {
+        ending = Number(marker[1])
+        continue
+      }
       commit()
       label = (marker[1] ?? 'A').trim()
+      ending = undefined
       continue
     }
     for (const raw of part.split(/\r?\n|\|/)) {
-      const opens = /^\s*:/.test(raw)
+      let line = raw
+      const endingMark = /^\s*\[(\d+)\]\s*/.exec(line)
+      if (endingMark) {
+        ending = Number(endingMark[1])
+        line = line.slice(endingMark[0].length)
+      } else if (/^\s*\[(?!\d+\])[^\]]+\]\s*/.test(line)) {
+        ending = undefined
+      }
+      const opens = /^\s*:/.test(line)
       const closes = /:\s*$/.test(raw)
-      const bar = raw.replace(/\|:/g, '').replace(/:\|/g, '').replace(/^:+|:+$/g, '').trim()
+      const bar = line.replace(/\|:/g, '').replace(/:\|/g, '').replace(/^:+|:+$/g, '').trim()
       if (bar === '') {
         if (opens) repeatFrom = current.length
         continue
@@ -74,7 +99,8 @@ export function parseChart(input: string): Chart {
       if (opens) repeatFrom = current.length
       const symbols = bar.split(/[\s,]+/).filter(Boolean)
       const chords = symbols.map((symbol) => parseChord(symbol)).filter((chord): chord is ChordSpec => chord !== null)
-      const built: ChartBar = { chords, repeat: false, text: bar }
+      const directive = directiveOf(bar)
+      const built: ChartBar = { chords: directive === undefined ? chords : [], repeat: false, text: bar, directive, ending: directive === undefined ? ending : undefined }
       current.push(built)
       previous = built
       if (closes && repeatFrom >= 0) {
