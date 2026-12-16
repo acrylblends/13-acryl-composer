@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { parseChart } from '../plugins/harmony/chart.ts'
+import { parseChart, playOrder } from '../plugins/harmony/chart.ts'
 
 test('a chart is sections of bars of chords', () => {
   const chart = parseChart('[A] | Cmaj7 Dm7 | Gm7 C7 | Am7 D7 | Gm7 C7 |')
@@ -71,4 +71,16 @@ test('navigation marks are bars with a directive and no chords', () => {
   const b = chart.sections[1]?.bars ?? []
   assert.equal(b[1]?.directive, 'Fine')
   assert.equal(chart.bars, 5)
+})
+
+test('a repeat with endings plays the first ending then the second', () => {
+  const chart = parseChart('[A] |: Cmaj7 | [1] Dm7 | [2] G7 :|')
+  const bars = chart.sections[0]?.bars.map((b) => b.chords[0]?.symbol) ?? []
+  assert.deepEqual(bars, ['Cmaj7', 'Dm7', 'Cmaj7', 'G7'])
+})
+
+test('the form skips directive bars and honours D.S. and Fine', () => {
+  const chart = parseChart('[A] | Cmaj7 | Dm7 | D.S. | [B] | Fmaj7 | Fine |')
+  const order = playOrder(chart).map((b) => b.chords[0]?.symbol)
+  assert.deepEqual(order, ['Cmaj7', 'Dm7', 'Cmaj7', 'Dm7', 'Fmaj7'])
 })
