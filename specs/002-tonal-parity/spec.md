@@ -16,7 +16,7 @@ same musical work, from the UI and from the agent, in numbers.
 | App | State | Task |
 |---|---|---|
 | Chord finder | adopted (Identify, both directions) | — |
-| Scale chords | partial — 9 scales, sevenths only | T063 |
+| Scale chords | adopted — 92 scales, thirds/fourths/seconds, sizes 3–5 | — |
 | Key explorer | partial — no secondary/substitute dominants, no chord scales | T064 |
 | Chart reader | partial — repeats and `%` parse; endings and D.S. remain | T065, T066 |
 | Scale families | partial — modes visible, not side by side, no chord-fit filter | T067 |
@@ -28,7 +28,7 @@ same musical work, from the UI and from the agent, in numbers.
 | Reharmonizer | partial — per-chord alternatives; chart-level missing | T073 |
 | Song roadmap | partial — sections, bars, pivots as a module | T074 |
 
-**Adopted: 2 / 12.** Partial: 10. Missing: 0 apps, but their depth is the work.
+**Adopted: 3 / 12.** Partial: 9. Missing: 0 apps, but their depth is the work.
 
 ## In scope
 
