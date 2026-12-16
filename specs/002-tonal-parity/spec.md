@@ -22,13 +22,13 @@ same musical work, from the UI and from the agent, in numbers.
 | Scale families | adopted — nine families, 63 modes side by side, chord-fit filter | — |
 | Scale harmonizer | partial — stacked chords per note; interval harmonies missing | T068 |
 | Voicings | partial — per-chord; no progression voice leading or tensions | T069 |
-| Rhythm patterns | partial — Euclidean generator and grid | T070 |
+| Rhythm patterns | adopted — Euclidean, claves, metrics, meters | — |
 | Note patterns | partial — Hook contours only | T071 |
 | Walking bass | adopted — root/third/fifth/approach line | — |
 | Reharmonizer | partial — per-chord alternatives; chart-level missing | T073 |
 | Song roadmap | partial — sections, bars, pivots as a module | T074 |
 
-**Adopted: 6 / 12.** Partial: 6. Missing: 0 apps, but their depth is the work.
+**Adopted: 7 / 12.** Partial: 5. Missing: 0 apps, but their depth is the work.
 
 ## In scope
 

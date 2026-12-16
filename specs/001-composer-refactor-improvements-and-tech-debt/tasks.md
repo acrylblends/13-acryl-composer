@@ -146,7 +146,7 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 - [x] **T067** Scale families side by side, and which of their modes fit a given chord. *Proof: tests over major/harmonic minor; panel in Identify with a chord filter; screenshot families.png.*
 - [ ] **T068** Harmonies in thirds, sixths and tenths under a melody, with a consonance rating. *Proof: tests on the intervals; screenshot.*
 - [ ] **T069** Progression voicings: smooth voice leading across a chart, tensions, rootless and So What voicings, drop-2 and spread. *Proof: a voice-leading test (no voice moves more than a fifth); screenshot.*
-- [ ] **T070** Rhythm patterns: Euclidean rhythms, claves, and the metrics (evenness, oddness, depth); lay them over a meter and hear them with drums. *Proof: tests on the metrics for a known rhythm; screenshot.* (partial: Euclidean generator and grid; claves and full metrics remain)
+- [x] **T070** Rhythm patterns: Euclidean rhythms, claves, and the metrics (evenness, oddness, depth); lay them over a meter and hear them with drums. *Proof: tests on the metrics for a known rhythm; screenshot rhythms.png.*
 - [ ] **T071** Note patterns: arpeggios and cells over a chart's sections and repeats, with register and rhythm. *Proof: a pattern over 8 bars asserted; screenshot.*
 - [x] **T072** Walking bass over a chart: a target per chord, an approach into the next, two-feel in the head and a ride. *Proof: line test on an F blues; screenshot.*
 - [ ] **T073** Chart-level reharmonization: a per-bar choice of substitutes, heard in sequence, melody following the changes. *Proof: tests on the ii–V–I chart; screenshot.*
