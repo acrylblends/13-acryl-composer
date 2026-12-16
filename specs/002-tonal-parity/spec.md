@@ -20,7 +20,7 @@ same musical work, from the UI and from the agent, in numbers.
 | Key explorer | adopted — four key types, secondary dominants with their ii, substitutes, chord scales | — |
 | Chart reader | partial — repeats, endings, D.S. and Coda play; per-symbol analysis remains | T066 |
 | Scale families | adopted — nine families, 63 modes side by side, chord-fit filter | — |
-| Scale harmonizer | partial — stacked chords per note; interval harmonies missing | T068 |
+| Scale harmonizer | adopted — chords per note, thirds/sixths/tenths, consonance | — |
 | Voicings | partial — per-chord; no progression voice leading or tensions | T069 |
 | Rhythm patterns | adopted — Euclidean, claves, metrics, meters | — |
 | Note patterns | partial — Hook contours only | T071 |
@@ -28,7 +28,7 @@ same musical work, from the UI and from the agent, in numbers.
 | Reharmonizer | partial — per-chord alternatives; chart-level missing | T073 |
 | Song roadmap | partial — sections, bars, pivots as a module | T074 |
 
-**Adopted: 7 / 12.** Partial: 5. Missing: 0 apps, but their depth is the work.
+**Adopted: 8 / 12.** Partial: 4. Missing: 0 apps, but their depth is the work.
 
 ## In scope
 

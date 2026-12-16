@@ -144,7 +144,7 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 - [x] **T065** Chart reader: repeats `|: :|`, numbered endings, and D.S. al Coda. *Proof: three charts through the parser; playback order asserted; roadmap badges; screenshot endings.png.*
 - [ ] **T066** Chart analysis: every symbol's notes, family, complexity and roman numeral in its key. *Proof: a table on the standard test chart.*
 - [x] **T067** Scale families side by side, and which of their modes fit a given chord. *Proof: tests over major/harmonic minor; panel in Identify with a chord filter; screenshot families.png.*
-- [ ] **T068** Harmonies in thirds, sixths and tenths under a melody, with a consonance rating. *Proof: tests on the intervals; screenshot.*
+- [x] **T068** Harmonies in thirds, sixths and tenths under a melody, with a consonance rating. *Proof: tests on the intervals; Hook screen; screenshot intervals.png.*
 - [ ] **T069** Progression voicings: smooth voice leading across a chart, tensions, rootless and So What voicings, drop-2 and spread. *Proof: a voice-leading test (no voice moves more than a fifth); screenshot.*
 - [x] **T070** Rhythm patterns: Euclidean rhythms, claves, and the metrics (evenness, oddness, depth); lay them over a meter and hear them with drums. *Proof: tests on the metrics for a known rhythm; screenshot rhythms.png.*
 - [ ] **T071** Note patterns: arpeggios and cells over a chart's sections and repeats, with register and rhythm. *Proof: a pattern over 8 bars asserted; screenshot.*
