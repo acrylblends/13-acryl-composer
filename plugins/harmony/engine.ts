@@ -393,14 +393,23 @@ function romanFor(degree: number, quality: string): string {
 }
 
 /** The chords a scale builds on its own degrees: triads and sevenths, with roman numerals. */
-export function chordsOf(root: N, id: string, options: { sevenths?: boolean } = {}): DiatonicChord[] {
+export interface StackOptions {
+  sevenths?: boolean
+  /** How the chord is stacked: in thirds (default), fourths or seconds. */
+  stack?: 'thirds' | 'fourths' | 'seconds'
+  /** How many notes the stack holds: 3 a triad, 4 a seventh, 5 a ninth. */
+  size?: number
+}
+
+export function chordsOf(root: N, id: string, options: StackOptions = {}): DiatonicChord[] {
   const scale = BY_ID.get(id)
   if (!scale || scale.intervals.length !== 7) return []
-  const ext = [...scale.intervals, ...scale.intervals.map((i) => i + 12)]
+  const skip = options.stack === 'fourths' ? 3 : options.stack === 'seconds' ? 1 : 2
+  const size = Math.max(3, Math.min(5, options.size ?? (options.sevenths === false ? 3 : 4)))
+  const ext = [...scale.intervals, ...scale.intervals.map((i) => i + 12), ...scale.intervals.map((i) => i + 24)]
   const rows: DiatonicChord[] = []
   for (let degree = 0; degree < 7; degree++) {
-    const rel = [ext[degree], ext[degree + 2], ext[degree + 4]]
-    if (options.sevenths !== false) rel.push(ext[degree + 6])
+    const rel = Array.from({ length: size }, (_, k) => ext[degree + k * skip])
     const ivs = [...new Set(rel.map((v) => mod(v - ext[degree], 12)))].sort((a, b) => a - b)
     const numbers = ivs.map((i) => transpose(root, ext[degree] + i))
     const symbol = chordSymbol(transpose(root, ext[degree]), numbers) ?? `${nameOf(transpose(root, ext[degree]))}?`
