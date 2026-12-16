@@ -147,7 +147,7 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 - [x] **T068** Harmonies in thirds, sixths and tenths under a melody, with a consonance rating. *Proof: tests on the intervals; Hook screen; screenshot intervals.png.*
 - [x] **T069** Progression voicings: smooth voice leading across a chart, tensions, rootless and So What voicings, drop-2 and spread. *Proof: a voice-leading test; inspector shows rootless and So What; voice-leading view; screenshot voice-leading.png.*
 - [x] **T070** Rhythm patterns: Euclidean rhythms, claves, and the metrics (evenness, oddness, depth); lay them over a meter and hear them with drums. *Proof: tests on the metrics for a known rhythm; screenshot rhythms.png.*
-- [ ] **T071** Note patterns: arpeggios and cells over a chart's sections and repeats, with register and rhythm. *Proof: a pattern over 8 bars asserted; screenshot.*
+- [x] **T071** Note patterns: arpeggios and cells over a chart's sections and repeats, with register and rhythm. *Proof: a pattern over 8 bars asserted; Chart screen; screenshot note-pattern.png.*
 - [x] **T072** Walking bass over a chart: a target per chord, an approach into the next, two-feel in the head and a ride. *Proof: line test on an F blues; screenshot.*
 - [x] **T073** Chart-level reharmonization: a per-bar choice of substitutes, heard in sequence, melody following the changes. *Proof: tests on the ii–V–I chart; Chart screen; screenshot reharmonize.png.*
 - [x] **T074** Song roadmap: iReal playlists and links, key areas over time, pivot chords between them, named progressions, and every chord's numeral in its own key. *Proof: tests on two playlists; Roadmap view on the Chart screen; screenshot roadmap.png.*

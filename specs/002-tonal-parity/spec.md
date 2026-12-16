@@ -23,12 +23,12 @@ same musical work, from the UI and from the agent, in numbers.
 | Scale harmonizer | adopted — chords per note, thirds/sixths/tenths, consonance | — |
 | Voicings | adopted — rootless, So What, tensions, voice leading across the progression | — |
 | Rhythm patterns | adopted — Euclidean, claves, metrics, meters | — |
-| Note patterns | partial — Hook contours only | T071 |
+| Note patterns | adopted — arpeggio orders, index cells, register, through a chart | — |
 | Walking bass | adopted — root/third/fifth/approach line | — |
 | Reharmonizer | adopted — per-chord alternatives and chart-level audition | — |
 | Song roadmap | adopted — key areas over time, pivots, numerals, named progressions | — |
 
-**Adopted: 11 / 12.** Partial: 1 (Note patterns). Missing: 0 apps, but their depth is the work.
+**Adopted: 12 / 12.** Partial: 0. Missing: 0 apps, but their depth is the work.
 
 ## In scope
 

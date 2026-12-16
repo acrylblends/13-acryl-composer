@@ -7,8 +7,8 @@
   "origin": {
     "id": "acrylblends.composer",
     "kind": "Blueprint",
-    "version": "0.29.0",
-    "digest": "3865290f9f12c1e2c808efa36d610d6e9ef07b1d74f5d50d85137f75de3708c9"
+    "version": "0.30.0",
+    "digest": "3b3d3777ef0133b0becccdaef1021d14f0d9b589a4d49afd3805efbb44278f12"
   },
   "parameters": {
     "approval": false,
@@ -142,7 +142,7 @@
     {
       "name": "composer",
       "origin": "local",
-      "digest": "sha256:13dfa6cdba56c43638a723887e9d5970510644a9ae876d611480894361562f5e",
+      "digest": "sha256:38659381b8e44d107533142cfc32964009f5095a4f2a52616f69925755d6b86b",
       "source": "plugins/composer"
     },
     {
