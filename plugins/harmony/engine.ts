@@ -51,7 +51,7 @@ export function numberFromChroma(chroma: number): N {
 // Scales
 // ---------------------------------------------------------------------------------------------------------------
 
-export type Family = 'major' | 'melodicMinor' | 'harmonicMinor' | 'harmonicMajor' | 'symmetric' | 'pentatonic'
+export type Family = 'major' | 'melodicMinor' | 'harmonicMinor' | 'harmonicMajor' | 'symmetric' | 'pentatonic' | 'exotic'
 
 export interface ScaleDef {
   /** Stable id: `<family>:<rotation>`, e.g. `major:1` is Dorian. */
@@ -105,6 +105,31 @@ const SYMMETRIC: readonly ScaleDef[] = [
   { id: 'symmetric:augmented', name: 'Augmented', family: 'symmetric', rotation: 0, intervals: [0, 3, 4, 7, 8, 11] },
 ]
 
+const EXOTIC: readonly ScaleDef[] = [
+  { id: 'exotic:majorBlues', name: 'Major blues', family: 'exotic', rotation: 0, intervals: [0, 2, 3, 4, 7, 9] },
+  { id: 'exotic:minorHexatonic', name: 'Minor hexatonic', family: 'exotic', rotation: 0, intervals: [0, 2, 3, 5, 7, 10] },
+  { id: 'exotic:lydianDominant', name: 'Lydian dominant', family: 'exotic', rotation: 0, intervals: [0, 2, 4, 6, 7, 9, 10] },
+  { id: 'exotic:altered', name: 'Altered', family: 'exotic', rotation: 0, intervals: [0, 1, 3, 4, 6, 8, 10] },
+  { id: 'exotic:lydianAugmented', name: 'Lydian augmented', family: 'exotic', rotation: 0, intervals: [0, 2, 4, 6, 8, 9, 11] },
+  { id: 'exotic:locrianNatural2', name: 'Locrian natural 2', family: 'exotic', rotation: 0, intervals: [0, 2, 3, 5, 6, 8, 10] },
+  { id: 'exotic:phrygianDominant', name: 'Phrygian dominant', family: 'exotic', rotation: 0, intervals: [0, 1, 4, 5, 7, 8, 10] },
+  { id: 'exotic:harmonicMajor', name: 'Harmonic major', family: 'exotic', rotation: 0, intervals: [0, 2, 4, 5, 7, 8, 11] },
+  { id: 'exotic:hungarianMinor', name: 'Hungarian minor', family: 'exotic', rotation: 0, intervals: [0, 2, 3, 6, 7, 8, 11] },
+  { id: 'exotic:hungarianMajor', name: 'Hungarian major', family: 'exotic', rotation: 0, intervals: [0, 2, 4, 6, 7, 8, 11] },
+  { id: 'exotic:neapolitanMinor', name: 'Neapolitan minor', family: 'exotic', rotation: 0, intervals: [0, 1, 3, 5, 7, 8, 11] },
+  { id: 'exotic:neapolitanMajor', name: 'Neapolitan major', family: 'exotic', rotation: 0, intervals: [0, 1, 3, 5, 7, 9, 11] },
+  { id: 'exotic:persian', name: 'Persian', family: 'exotic', rotation: 0, intervals: [0, 1, 4, 5, 6, 8, 11] },
+  { id: 'exotic:byzantine', name: 'Byzantine', family: 'exotic', rotation: 0, intervals: [0, 1, 4, 5, 7, 8, 11] },
+  { id: 'exotic:arabian', name: 'Arabian', family: 'exotic', rotation: 0, intervals: [0, 2, 4, 5, 6, 8, 10] },
+  { id: 'exotic:enigmatic', name: 'Enigmatic', family: 'exotic', rotation: 0, intervals: [0, 1, 4, 6, 8, 10, 11] },
+  { id: 'exotic:hirajoshi', name: 'Hirajoshi', family: 'exotic', rotation: 0, intervals: [0, 2, 3, 7, 8] },
+  { id: 'exotic:in', name: 'In', family: 'exotic', rotation: 0, intervals: [0, 1, 5, 7, 8] },
+  { id: 'exotic:yo', name: 'Yo', family: 'exotic', rotation: 0, intervals: [0, 2, 5, 7, 9] },
+  { id: 'exotic:dorianSharp4', name: 'Dorian #4', family: 'exotic', rotation: 0, intervals: [0, 2, 3, 6, 7, 9, 10] },
+  { id: 'exotic:lydianSharp2', name: 'Lydian #2', family: 'exotic', rotation: 0, intervals: [0, 3, 4, 6, 7, 9, 11] },
+  { id: 'exotic:majorLocrian', name: 'Major locrian', family: 'exotic', rotation: 0, intervals: [0, 2, 4, 5, 6, 8, 10] },
+]
+
 const PENTATONIC: readonly ScaleDef[] = [
   { id: 'pentatonic:major', name: 'Major pentatonic', family: 'pentatonic', rotation: 0, intervals: [0, 2, 4, 7, 9] },
   { id: 'pentatonic:minor', name: 'Minor pentatonic', family: 'pentatonic', rotation: 0, intervals: [0, 3, 5, 7, 10] },
@@ -124,6 +149,7 @@ export const SCALES: readonly ScaleDef[] = [
   ),
   ...SYMMETRIC,
   ...PENTATONIC,
+  ...EXOTIC,
 ]
 
 const BY_ID = new Map(SCALES.map((s) => [s.id, s]))
@@ -444,10 +470,13 @@ export interface ScaleMatch {
 }
 
 /** Every scale that contains all of these numbers. Ordered by the fewest notes added, then by root. */
-export function scalesContaining(numbers: readonly N[], options: { sameRoot?: N } = {}): ScaleMatch[] {
+export function scalesContaining(numbers: readonly N[], options: { sameRoot?: N; includeExotic?: boolean } = {}): ScaleMatch[] {
   const wanted = new Set(numbers.map(toPc))
   const matches: ScaleMatch[] = []
   for (const scale of SCALES) {
+    // The exotic catalogue is for the scale picker and chord building, not for 'which scales fit this chord':
+    // hundreds of options would drown the answer. Pass includeExotic to see them.
+    if (scale.family === 'exotic' && options.includeExotic !== true) continue
     for (let root = 1; root <= 12; root++) {
       const pcs = new Set(scaleNumbers(root, scale.id).map(toPc))
       let ok = true
