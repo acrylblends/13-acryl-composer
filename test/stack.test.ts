@@ -20,6 +20,12 @@ test('a ninth stack wraps into the next octave and keeps the number set', () => 
   assert.deepEqual(ninths[0]?.numbers, [1, 3, 5, 8, 12], 'Cmaj9 as pitch classes')
 })
 
+test('non-tertian stacks carry a q or s instead of a question mark', () => {
+  assert.equal(chordsOf(1, 'major:0', { stack: 'fourths', size: 3 })[0]?.symbol, 'Cq')
+  assert.equal(chordsOf(1, 'major:0', { stack: 'seconds', size: 3 })[0]?.symbol, 'Cs')
+  assert.equal(chordsOf(1, 'major:0')[0]?.symbol, 'Cmaj7', 'tertian names are untouched')
+})
+
 test('size is clamped and a sevenths:false still gives a triad', () => {
   assert.equal(chordsOf(1, 'major:0', { sevenths: false })[0]?.numbers.length, 3)
   assert.equal(chordsOf(1, 'major:0', { size: 99 })[0]?.numbers.length, 5)

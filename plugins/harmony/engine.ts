@@ -412,7 +412,10 @@ export function chordsOf(root: N, id: string, options: StackOptions = {}): Diato
     const rel = Array.from({ length: size }, (_, k) => ext[degree + k * skip])
     const ivs = [...new Set(rel.map((v) => mod(v - ext[degree], 12)))].sort((a, b) => a - b)
     const numbers = ivs.map((i) => transpose(root, ext[degree] + i))
-    const symbol = chordSymbol(transpose(root, ext[degree]), numbers) ?? `${nameOf(transpose(root, ext[degree]))}?`
+    const tertian = chordSymbol(transpose(root, ext[degree]), numbers)
+    // A quartal or second stack has no tertian name; mark it with q / s rather than a question mark.
+    const alias = options.stack === 'fourths' ? 'q' : options.stack === 'seconds' ? 's' : ''
+    const symbol = alias !== '' ? `${nameOf(transpose(root, ext[degree]))}${alias}` : (tertian ?? `${nameOf(transpose(root, ext[degree]))}?`)
     const quality = symbol.slice(nameOf(transpose(root, ext[degree])).length)
     rows.push({
       degree,
