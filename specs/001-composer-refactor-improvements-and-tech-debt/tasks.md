@@ -152,6 +152,15 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 - [x] **T073** Chart-level reharmonization: a per-bar choice of substitutes, heard in sequence, melody following the changes. *Proof: tests on the ii–V–I chart; Chart screen; screenshot reharmonize.png.*
 - [x] **T074** Song roadmap: iReal playlists and links, key areas over time, pivot chords between them, named progressions, and every chord's numeral in its own key. *Proof: tests on two playlists; Roadmap view on the Chart screen; screenshot roadmap.png.*
 
+## Melody (specs/003)
+
+- [ ] **T075** Groove-locked hooks (rhythm pattern onsets → takes). *Proof: tests that every onset sounds and no rest does; screenshot.*
+- [ ] **T076** Mood → contour, register, tempo. *Proof: table test per mood; screenshot.*
+- [ ] **T077** Motif development: repeat, transpose, invert, retrograde, sequence. *Proof: tests per transform; screenshot.*
+- [ ] **T078** Probabilistic steps with a variation each pass. *Proof: seeded statistical test; screenshot.*
+- [ ] **T079** Markov melody learned from the hook. *Proof: matrix round-trip; screenshot.*
+- [ ] **T080** "Write melody" over the progression (no lyric, 2/4/8 bars, Safe→Bold). *Proof: tests per dial position; screenshot.*
+
 ## Debt ledger (append-only)
 
 - [ ] **D001** `app.js` is ~1,300 lines; split into `screens/`, `transport.js`, `inspector.js`. *Proof: no behaviour change, tests green.*
