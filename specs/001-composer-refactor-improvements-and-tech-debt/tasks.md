@@ -159,7 +159,7 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 - [ ] **T077** Motif development: repeat, transpose, invert, retrograde, sequence. *Proof: tests per transform; screenshot.*
 - [ ] **T078** Probabilistic steps with a variation each pass. *Proof: seeded statistical test; screenshot.*
 - [ ] **T079** Markov melody learned from the hook. *Proof: matrix round-trip; screenshot.*
-- [ ] **T080** "Write melody" over the progression (no lyric, 2/4/8 bars, Safe→Bold). *Proof: tests per dial position; screenshot.*
+- [x] **T080** "Write melody" over the progression (no lyric, 2/4/8 bars, Safe→Bold). *Proof: tests per dial position; screenshot.*
 
 ## Debt ledger (append-only)
 
