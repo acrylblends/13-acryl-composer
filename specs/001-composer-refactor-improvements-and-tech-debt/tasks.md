@@ -157,7 +157,7 @@ The reference is the Tonal apps index: twelve apps. Five we cover in some form; 
 - [x] **T075** Groove-locked hooks (rhythm pattern onsets → takes). *Proof: tests that every onset sounds and no rest does; screenshot.*
 - [x] **T076** Mood → contour, register, tempo. *Proof: table test per mood; screenshot.*
 - [x] **T077** Motif development: repeat, transpose, invert, retrograde, sequence. *Proof: tests per transform; screenshot.*
-- [ ] **T078** Probabilistic steps with a variation each pass. *Proof: seeded statistical test; screenshot.*
+- [x] **T078** Probabilistic steps with a variation each pass. *Proof: seeded statistical test; screenshot.*
 - [ ] **T079** Markov melody learned from the hook. *Proof: matrix round-trip; screenshot.*
 - [x] **T080** "Write melody" over the progression (no lyric, 2/4/8 bars, Safe→Bold). *Proof: tests per dial position; screenshot.*
 
