@@ -26,8 +26,8 @@ Every item names its proof; an item without one is a wish and does not belong he
 
 - [x] **T006** Inspector rail: the selected chord's numbers, function, voicings, alternatives. *Proof: screenshot + one test of the data it shows.*
 - [ ] **T007** Inspector actions: revoice (drop-2, open), substitute (tritone, relative), borrow. *Proof: tests per action on the chord model; screenshot.*
-- [ ] **T008** Command palette (`⌘K` / `/`): screens, transport, generate, export. *Proof: palette command table tested; keyboard walkthrough.*
-- [ ] **T009** Shortcuts: `space` play/stop, `1`–`5` screens, `esc` closes palette/inspector. *Proof: Playwright keyboard script.*
+- [x] **T008** Command palette (`⌘K` / `/`): screens, transport, generate, export. *Proof: palette command table tested; keyboard walkthrough; screenshot palette.png.*
+- [x] **T009** Shortcuts: `space` play/stop, `1`–`5` screens, `esc` closes palette/inspector. *Proof: Playwright keyboard script.*
 
 ## P2 — editing and drag
 
