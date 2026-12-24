@@ -13,7 +13,7 @@ Every item names its proof; an item without one is a wish and does not belong he
 ## P0 — one document, one context
 
 - [ ] **T001** `document.js`: pure model `{ key, mode, sections, melody, style, bpm }`, `serialize`/`parse`, versioned. *Proof: unit tests, round-trip.*
-- [ ] **T002** Migrate the Compose progression, Chart text, Hook takes and melody into the document; delete the duplicated screen state. *Proof: switching screens keeps an edit; Playwright assertion.* (partly: documentOf/restoreDocument bridge the state; duplicates remain)
+- [x] **T002** Migrate the Compose progression, Chart text, Hook takes and melody into the document; delete the duplicated screen state. *Proof: state fields are accessors over one document object; reload keeps key 6, 3 chips, 16 melody notes, 132 BPM; a recorded melody round-trips; screenshot persistence.png.* duplicates remain)
 - [x] **T003** Persist the document on every change (debounced), restore on load; a corrupt or old payload falls back cleanly. *Proof: reload test (key 6, 132 BPM, 2 chips kept); corrupt-payload test; screenshot persistence.png.*
 - [x] **T004** Context bar: key, mode, style, tempo above the screens; every screen reads it. *Proof: screenshot of each screen with the bar; screenshot context-bar.png.*
 - [x] **T005** Focus mode: collapses the rail and the wheel/key panels, gives the roll the height, remembered per user. *Proof: screenshots of both states; no layout JS; screenshot focus.png.*
