@@ -69,7 +69,7 @@ Every item names its proof; an item without one is a wish and does not belong he
 
 ## P7 — distribution
 
-- [ ] **T033** `scripts/release.mjs`: bump `blend.yaml` + `package.json`, regenerate the lock, sync the registry entry, update `registry/index.json`, tag and push. *Proof: a dry run on a scratch clone.*
+- [x] **T033** `scripts/release.mjs`: bump `blend.yaml` + `package.json`, regenerate the lock, sync the registry entry, update `registry/index.json`, tag and push. *Proof: a dry run on a scratch clone; drift test between the two version lines; this release was cut by the script.*
 - [ ] **T034** CI: run `npm test`, `npm run check` and the Playwright walkthrough on every PR. *Proof: a red build on a deliberately broken branch.*
 - [ ] **T035** Desktop: start from a clean machine (no Electron cache) and assert the window opens. *Proof: a scripted run from an empty cache.*
 - [ ] **T036** WebBoxes: document the box update beside the registry update, with the 120 s `box_exec` limit. *Proof: docs page.*
