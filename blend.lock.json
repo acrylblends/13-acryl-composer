@@ -2,13 +2,13 @@
   "formatVersion": 3,
   "generator": {
     "name": "@acryldev/blends-core",
-    "version": "0.6.4"
+    "version": "0.8.0"
   },
   "origin": {
     "id": "acrylblends.composer",
     "kind": "Blueprint",
-    "version": "0.42.3",
-    "digest": "3feeec200e8584f48b889e3ebb9941dd478556f6459ab5f3af925ebb9984d04f"
+    "version": "0.42.4",
+    "digest": "2b8b059f963b74313800d9aca0ca87f6cec0006bf3a43df5adfe697fca05917c"
   },
   "parameters": {
     "approval": false,
